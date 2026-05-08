@@ -7,7 +7,6 @@
   "dependencies": {
     "@typescript-eslint/utils": "^8.53.0",
     "debug": "^4.4.3",
-    "lodash": "^4.17.21",
     "multiline-ts": "^4.0.1",
     "sql-formatter": "^15.6.12",
     "sql-parse": "^0.1.5"

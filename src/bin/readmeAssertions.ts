@@ -3,7 +3,6 @@
  */
 
 import { glob } from 'glob';
-import _ from 'lodash';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -50,20 +49,22 @@ const getAssertions = () => {
     path.resolve(import.meta.dirname, '../../src/rules/*.test.ts'),
   );
 
-  const assertionNames = _.map(assertionFiles, (filePath) => {
+  const assertionNames = assertionFiles.map((filePath) => {
     return path.basename(filePath, '.test.ts');
   });
 
-  const assertionCodes = _.map(assertionFiles, (filePath) => {
+  const assertionCodes = assertionFiles.map((filePath) => {
     const codes = require(filePath);
 
     return {
-      invalid: _.map(codes.default.testCases.invalid, formatCodeSnippet),
-      valid: _.map(codes.default.testCases.valid, formatCodeSnippet),
+      invalid: codes.default.testCases.invalid.map(formatCodeSnippet),
+      valid: codes.default.testCases.valid.map(formatCodeSnippet),
     };
   });
 
-  return _.zipObject(assertionNames, assertionCodes);
+  return Object.fromEntries(
+    assertionNames.map((name, index) => [name, assertionCodes[index]]),
+  );
 };
 
 const updateDocuments = (assertions) => {
