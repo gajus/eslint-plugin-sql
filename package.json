@@ -5,6 +5,7 @@
     "url": "https://gajus.com"
   },
   "dependencies": {
+    "@typescript-eslint/types": "^8.53.0",
     "@typescript-eslint/utils": "^8.53.0",
     "debug": "^4.4.3",
     "lodash": "^4.17.21",

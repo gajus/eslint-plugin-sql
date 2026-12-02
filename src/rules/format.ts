@@ -1,7 +1,7 @@
 import { createRule } from '../factories/createRule.js';
 import { dropBaseIndent } from '../utilities/dropBaseIndent.js';
 import { isSqlQuery } from '../utilities/isSqlQuery.js';
-import { AST_NODE_TYPES } from '@typescript-eslint/utils';
+import { AST_NODE_TYPES } from '@typescript-eslint/types';
 import { format } from 'sql-formatter';
 
 type MessageIds = 'format' | 'parseError';
